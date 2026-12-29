@@ -40,6 +40,10 @@ jobs:
             --reporter-htmlextra-export qa-postman/module-7/reports/ddt-report.html \
             --reporter-junit-export qa-postman/module-7/reports/ddt-junit.xml
 
+      - name: Check reports timestamp
+        if: always()
+        run: ls -la --full-time qa-postman/module-7/reports || true
+
       - name: Upload HTML & JUnit reports
         if: always()
         uses: actions/upload-artifact@v4
