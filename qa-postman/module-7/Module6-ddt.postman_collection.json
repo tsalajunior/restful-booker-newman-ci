@@ -1,0 +1,142 @@
+{
+  "info": {
+    "_postman_id": "d0279203-9ab1-4699-afa9-6735c5492a4f",
+    "name": "Module 6 - DDT Bookings",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "55176514"
+  },
+  "item": [
+    {
+      "name": "01 - CSV Bookings",
+      "item": [
+        {
+          "name": "POST /booking - DDT",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const caseName = pm.iterationData.get(\"caseName\");",
+                  "const expectedStatus = Number(pm.iterationData.get(\"expectedStatus\"));",
+                  "const actualStatus = pm.response.code;",
+                  "",
+                  "console.log(`[DDT CSV] ${caseName} -> actual=${actualStatus}, expected=${expectedStatus}`);",
+                  "",
+                  "pm.test(`${caseName}: status matches expected (${expectedStatus})`, function () {",
+                  "  pm.expect(actualStatus).to.eql(expectedStatus);",
+                  "});",
+                  "",
+                  "if (actualStatus === 200) {",
+                  "  const res = pm.response.json();",
+                  "  pm.test(`${caseName}: response echoes firstname`, function () {",
+                  "    pm.expect(res.booking.firstname).to.eql(pm.iterationData.get(\"firstname\"));",
+                  "  });",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"firstname\": \"{{firstname}}\",\r\n    \"lastname\": \"{{lastname}}\",\r\n    \"totalprice\": {{totalprice}},\r\n    \"depositpaid\": {{depositpaid}},\r\n    \"bookingdates\": {\r\n        \"checkin\": \"{{checkin}}\",\r\n        \"checkout\": \"{{checkout}}\"\r\n    },\r\n    \"additionalneeds\": \"{{additionalneeds}}\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/booking",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "booking"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "02 - JSON Bookings",
+      "item": [
+        {
+          "name": "POST /booking - DDT",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const caseName = pm.iterationData.get(\"caseName\");",
+                  "const expectedStatus = Number(pm.iterationData.get(\"expectedStatus\"));",
+                  "const actualStatus = pm.response.code;",
+                  "",
+                  "console.log(`[DDT CSV] ${caseName} -> actual=${actualStatus}, expected=${expectedStatus}`);",
+                  "",
+                  "pm.test(`${caseName}: status matches expected (${expectedStatus})`, function () {",
+                  "  pm.expect(actualStatus).to.eql(expectedStatus);",
+                  "});",
+                  "",
+                  "if (actualStatus === 200) {",
+                  "  const res = pm.response.json();",
+                  "  pm.test(`${caseName}: response echoes firstname`, function () {",
+                  "    pm.expect(res.booking.firstname).to.eql(pm.iterationData.get(\"firstname\"));",
+                  "  });",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"firstname\": \"{{firstname}}\",\r\n    \"lastname\": \"{{lastname}}\",\r\n    \"totalprice\": {{totalprice}},\r\n    \"depositpaid\": {{depositpaid}},\r\n    \"bookingdates\": {\r\n        \"checkin\": \"{{checkin}}\",\r\n        \"checkout\": \"{{checkout}}\"\r\n    },\r\n    \"additionalneeds\": \"{{additionalneeds}}\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/booking",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "booking"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="Module 6 - DDT Bookings" tests="6" time="2.557">
+  <testsuite name="01 - CSV Bookings / POST /booking - DDT" id="2eb95d64-5d1b-4809-82be-4915ebde2a72" timestamp="2026-12-27T17:24:40.833Z" tests="2" failures="1" errors="0" time="0.597">
+    <testcase name="json_valid_nominal: status matches expected (200)" time="0.263" classname="01CsvBookingsPostBookingDdt"/>
+    <testcase name="json_valid_nominal: response echoes firstname" time="0.263" classname="01CsvBookingsPostBookingDdt"/>
+    <testcase name="json_boundary_zero_price: status matches expected (200)" time="0.263" classname="01CsvBookingsPostBookingDdt"/>
+    <testcase name="json_boundary_zero_price: response echoes firstname" time="0.263" classname="01CsvBookingsPostBookingDdt"/>
+    <testcase name="json_invalid_inverted_dates: status matches expected (400)" time="0.263" classname="01CsvBookingsPostBookingDdt">
+      <failure type="AssertionFailure" message="expected 200 to deeply equal 400">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: d0279203-9ab1-4699-afa9-6735c5492a4f.]]>
+        <![CDATA[Collection name: Module 6 - DDT Bookings.]]>
+        <![CDATA[Request name: 01 - CSV Bookings / POST /booking - DDT.]]>
+        <![CDATA[Test description: json_invalid_inverted_dates: status matches expected (400).]]>
+        <![CDATA[Error message: expected 200 to deeply equal 400.]]>
+        <![CDATA[Stacktrace: AssertionError: expected 200 to deeply equal 400
+   at Object.eval sandbox-script.js:1:1).]]>
+      </failure>
+    </testcase>
+    <testcase name="json_invalid_inverted_dates: response echoes firstname" time="0.263" classname="01CsvBookingsPostBookingDdt"/>
+  </testsuite>
+  <testsuite name="02 - JSON Bookings / POST /booking - DDT" id="054e56f7-edf9-4f6e-b72e-d3db0dc62563" timestamp="2026-12-27T17:24:40.833Z" tests="2" failures="1" errors="0" time="0.255">
+    <testcase name="json_valid_nominal: status matches expected (200)" time="0.245" classname="02JsonBookingsPostBookingDdt"/>
+    <testcase name="json_valid_nominal: response echoes firstname" time="0.245" classname="02JsonBookingsPostBookingDdt"/>
+    <testcase name="json_boundary_zero_price: status matches expected (200)" time="0.245" classname="02JsonBookingsPostBookingDdt"/>
+    <testcase name="json_boundary_zero_price: response echoes firstname" time="0.245" classname="02JsonBookingsPostBookingDdt"/>
+    <testcase name="json_invalid_inverted_dates: status matches expected (400)" time="0.245" classname="02JsonBookingsPostBookingDdt">
+      <failure type="AssertionFailure" message="expected 200 to deeply equal 400">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: d0279203-9ab1-4699-afa9-6735c5492a4f.]]>
+        <![CDATA[Collection name: Module 6 - DDT Bookings.]]>
+        <![CDATA[Request name: 02 - JSON Bookings / POST /booking - DDT.]]>
+        <![CDATA[Test description: json_invalid_inverted_dates: status matches expected (400).]]>
+        <![CDATA[Error message: expected 200 to deeply equal 400.]]>
+        <![CDATA[Stacktrace: AssertionError: expected 200 to deeply equal 400
+   at Object.eval sandbox-script.js:1:2).]]>
+      </failure>
+    </testcase>
+    <testcase name="json_invalid_inverted_dates: response echoes firstname" time="0.245" classname="02JsonBookingsPostBookingDdt"/>
+  </testsuite>
+</testsuites>

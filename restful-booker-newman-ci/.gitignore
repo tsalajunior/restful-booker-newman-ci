@@ -1,0 +1,18 @@
+module-7/reports/
+
+# Local environment files may contain plaintext credentials or tokens.
+.env
+.env.*
+*.env
+*.env.*
+env.local
+env.*.local
+*.local.env
+*.env.local
+*.postman_environment.json
+
+# Keep sanitized environment examples versioned.
+!.env.example
+!.env.*.example
+!*.env.example
+!*.env.*.example

@@ -1,0 +1,35 @@
+[
+  {
+    "caseName": "json_valid_nominal",
+    "firstname": "Emma",
+    "lastname": "Lefevre",
+    "totalprice": 240,
+    "depositpaid": true,
+    "checkin": "2026-09-10",
+    "checkout": "2026-09-14",
+    "additionalneeds": "WiFi",
+    "expectedStatus": 200
+  },
+  {
+    "caseName": "json_boundary_zero_price",
+    "firstname": "Lucas",
+    "lastname": "Moreau",
+    "totalprice": 0,
+    "depositpaid": false,
+    "checkin": "2026-10-01",
+    "checkout": "2026-10-02",
+    "additionalneeds": "",
+    "expectedStatus": 200
+  },
+  {
+    "caseName": "json_invalid_inverted_dates",
+    "firstname": "Sofia",
+    "lastname": "Petit",
+    "totalprice": 150,
+    "depositpaid": true,
+    "checkin": "2026-11-20",
+    "checkout": "2026-11-10",
+    "additionalneeds": "None",
+    "expectedStatus": 400
+  }
+]

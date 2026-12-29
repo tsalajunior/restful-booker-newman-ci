@@ -1,0 +1,5 @@
+caseName,firstname,lastname,totalprice,depositpaid,checkin,checkout,additionalneeds,expectedStatus
+valid_nominal,Alice,Martin,180,true,2026-05-10,2026-05-15,Breakfast,200
+boundary_high_price,Bob,Durand,9999,false,2026-06-01,2026-06-03,Late checkout,200
+boundary_zero_price,Chloe,Bernard,0,true,2026-07-01,2026-07-02,None,200
+invalid_inverted_dates,David,Roy,120,true,2026-08-10,2026-08-05,None,400
