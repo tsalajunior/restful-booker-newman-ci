@@ -1,6 +1,5 @@
 name: API Tests (Newman DDT)
 
-# (le déclencheur) : quand le robot se réveille
 on:
   push:
     branches: [ "main" ]
@@ -8,32 +7,29 @@ on:
     branches: [ "main" ]
   workflow_dispatch:
 
-# (la machine) : GitHub allume une machine Linux vierge pour faire le travail
 jobs:
   newman-ddt:
     runs-on: ubuntu-latest
 
-    # (la recette, étape par étape) 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4 # copie ton dépôt Git sur cette machine.
+        uses: actions/checkout@v4
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4 # installe Node.js.
+        uses: actions/setup-node@v4
         with:
           node-version: "20"
 
       - name: Install Newman & reporters
-        run: npm install -g newman newman-reporter-htmlextra # installe Newman et le reporter HTML.
+        run: npm install -g newman newman-reporter-htmlextra
 
       - name: Run DDT collection with Newman
         # continue-on-error: true si tu veux publier les rapports même quand
         # l'anomalie sandbox connue (checkout < checkin -> 200 vs 400) fait échouer le test.
-        # Retire cette ligne pour un quality gate strict (exit code != 0 = job rouge).
         continue-on-error: true
         run: |
           mkdir -p qa-postman/module-7/reports
-          newman run qa-postman/module-7/module6-ddt.postman_collection.json \ 
+          newman run qa-postman/module-7/Module6-ddt.postman_collection.json \
             -e qa-postman/module-7/restful-booker.postman_environment.json \
             -d qa-postman/module-7/bookings-ddt.json \
             --env-var "baseUrl=${{ vars.API_BASE_URL || 'https://restful-booker.herokuapp.com' }}" \
