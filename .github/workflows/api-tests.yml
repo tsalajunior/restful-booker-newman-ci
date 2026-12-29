@@ -22,7 +22,6 @@ jobs:
         uses: actions/setup-node@v4 # installe Node.js.
         with:
           node-version: "20"
-          cache: "npm"
 
       - name: Install Newman & reporters
         run: npm install -g newman newman-reporter-htmlextra # installe Newman et le reporter HTML.
